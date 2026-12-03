@@ -63,15 +63,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
             <div
               aria-hidden="true"
-              className="blueprint-grid pointer-events-none fixed inset-0 z-0"
+              className="blueprint-grid site-blueprint pointer-events-none fixed inset-0 z-0"
             />
             <div className="relative z-10 flex min-h-full flex-col">
               <SiteHeader />
-              <main
-                id="content"
-                className="mx-auto w-full max-w-6xl flex-1 px-4 py-16 sm:px-6"
-              >
-                {children}
+              <main id="content" className="w-full flex-1 py-16 has-[.home]:py-0">
+                <div className="site-wrap has-[.home]:contents">{children}</div>
               </main>
               <SiteFooter />
             </div>

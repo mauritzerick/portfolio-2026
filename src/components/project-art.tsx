@@ -1,66 +1,50 @@
 import type { Project } from "@/content/projects";
 
-export function ProjectCanvas({ project }: { project: Project }) {
-  return (
-    <>
-      <BlueprintGrid id={project.id} />
-      <ProjectArt project={project} />
-    </>
-  );
-}
+const artId = {
+  "PRJ-A": "aegis",
+  "PRJ-B": "cat",
+  "PRJ-C": "agents",
+} as const;
 
-function BlueprintGrid({ id }: { id: string }) {
+export function ProjectCanvas({ project }: { project: Project }) {
+  const id = artId[project.id];
   const patternId = `lab-grid-${id}`;
+  const hex = (radius: number, cx = 160, cy = 110) =>
+    Array.from({ length: 6 }, (_, index) => {
+      const angle = (Math.PI / 3) * index - Math.PI / 2;
+      return `${(cx + radius * Math.cos(angle)).toFixed(1)},${(cy + radius * Math.sin(angle)).toFixed(1)}`;
+    }).join(" ");
+
   return (
-    <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
+    <svg viewBox="0 0 320 220" className="labart" aria-hidden="true">
       <defs>
         <pattern id={patternId} width="16" height="16" patternUnits="userSpaceOnUse">
-          <path d="M16 0 H0 V16" fill="none" stroke="var(--grid)" strokeWidth="1" />
+          <path d="M16 0H0V16" className="gridln" />
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-    </svg>
-  );
-}
-
-function ProjectArt({ project }: { project: Project }) {
-  if (project.id === "PRJ-A") return <AegisArt />;
-  if (project.id === "PRJ-B") return <CatArt />;
-  return <AiArt />;
-}
-
-function round(value: number) {
-  return Math.round(value * 100) / 100;
-}
-
-function hexagon(cx: number, cy: number, radius: number) {
-  return Array.from({ length: 6 }, (_, index) => {
-    const angle = (Math.PI / 180) * (60 * index - 30);
-    return `${round(cx + radius * Math.cos(angle))},${round(cy + radius * Math.sin(angle))}`;
-  }).join(" ");
-}
-
-function AegisArt() {
-  return (
-    <svg viewBox="0 0 280 180" className="relative h-full w-full" aria-hidden="true">
-      <polygon points={hexagon(140, 78, 58)} fill="none" stroke="currentColor" strokeWidth="1" />
-      <polygon points={hexagon(140, 78, 36)} fill="none" stroke="var(--blue)" strokeWidth="1" />
-      <circle cx="140" cy="70" r="8" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <path d="M132 76 h16 l-3 16 h-10 z" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <line x1="48" y1="154" x2="110" y2="154" stroke="currentColor" strokeWidth="1" />
-      <line x1="170" y1="154" x2="232" y2="154" stroke="currentColor" strokeWidth="1" />
-      <line x1="48" y1="148" x2="56" y2="160" stroke="currentColor" strokeWidth="1" />
-      <line x1="232" y1="148" x2="224" y2="160" stroke="currentColor" strokeWidth="1" />
-      <text
-        x="140"
-        y="158"
-        textAnchor="middle"
-        fill="currentColor"
-        fontSize="9"
-        fontFamily="var(--font-mono)"
-      >
-        PRJ-A
-      </text>
+      <rect width="320" height="220" fill={`url(#${patternId})`} />
+      {id === "aegis" ? (
+        <>
+          <polygon points={hex(86)} className="ln dash spin-slow" />
+          <polygon points={hex(64)} className="ln" />
+          <polygon points={hex(42)} className="ln blue" />
+          <polygon points={hex(22)} className="fillb" />
+          <circle cx="160" cy="105" r="6" className="hole" />
+          <path d="M157 108h6l2 12h-10z" className="hole" />
+          <path d="M246 110H290M246 104v12" className="ln" />
+          <text x="252" y="100" className="lbl">
+            r 86
+          </text>
+          <text x="18" y="24" className="lbl">
+            layer 04 · resilience
+          </text>
+          <text x="18" y="38" className="lbl">
+            layer 01 · kernel
+          </text>
+        </>
+      ) : null}
+      {id === "cat" ? <CatArt /> : null}
+      {id === "agents" ? <AgentsArt /> : null}
     </svg>
   );
 }
@@ -68,92 +52,62 @@ function AegisArt() {
 function CatArt() {
   const ticks = Array.from({ length: 25 }, (_, index) => {
     const angle = (index / 25) * Math.PI * 2 - Math.PI / 2;
-    return {
-      x1: round(140 + Math.cos(angle) * 46),
-      y1: round(96 + Math.sin(angle) * 46),
-      x2: round(140 + Math.cos(angle) * 54),
-      y2: round(96 + Math.sin(angle) * 54),
-    };
+    const inner = index % 5 ? 54 : 50;
+    const x1 = (160 + 58 * Math.cos(angle)).toFixed(1);
+    const y1 = (120 + 58 * Math.sin(angle)).toFixed(1);
+    const x2 = (160 + inner * Math.cos(angle)).toFixed(1);
+    const y2 = (120 + inner * Math.sin(angle)).toFixed(1);
+    return `M${x1} ${y1}L${x2} ${y2}`;
   });
-  const radius = 40;
-  const circumference = 2 * Math.PI * radius;
 
   return (
-    <svg viewBox="0 0 280 180" className="relative h-full w-full" aria-hidden="true">
-      <polygon points="112,62 126,40 140,64" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <polygon points="140,64 154,40 168,62" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <circle cx="140" cy="96" r={radius} fill="none" stroke="currentColor" strokeWidth="1" />
-      <circle
-        cx="140"
-        cy="96"
-        r={radius}
-        fill="none"
-        stroke="var(--blue)"
-        strokeWidth="2"
-        strokeDasharray={`${round(circumference * 0.42)} ${round(circumference)}`}
-        transform="rotate(-90 140 96)"
-      />
-      {ticks.map((tick) => (
-        <line
-          key={`${tick.x1}-${tick.y1}`}
-          x1={tick.x1}
-          y1={tick.y1}
-          x2={tick.x2}
-          y2={tick.y2}
-          stroke="currentColor"
-          strokeWidth="1"
-        />
+    <>
+      <path d="M118 74L126 30L150 58Z M202 74L194 30L170 58Z" className="ln blue" />
+      <circle cx="160" cy="120" r="66" className="ln" />
+      {ticks.map((d) => (
+        <path key={d} d={d} className="ln" />
       ))}
-      <path d="M128 96 h8 M144 96 h8" stroke="currentColor" strokeWidth="1.25" />
-      <path d="M132 108 q8 6 16 0" fill="none" stroke="var(--blue)" strokeWidth="1.25" />
-    </svg>
+      <circle cx="160" cy="120" r="66" className="arc" pathLength="100" />
+      <path d="M144 116q4 4 8 0M168 116q4 4 8 0" className="ln" />
+      <text x="160" y="146" className="lbl mid">
+        25:00
+      </text>
+      <text x="18" y="24" className="lbl">
+        focus · 25 min
+      </text>
+      <text x="18" y="38" className="lbl">
+        break · 05 min
+      </text>
+    </>
   );
 }
 
-const aiNodes = [
-  { label: "plan", x: 140, y: 28 },
-  { label: "act", x: 228, y: 68 },
-  { label: "review", x: 198, y: 142 },
-  { label: "learn", x: 82, y: 142 },
-  { label: "recall", x: 52, y: 68 },
-];
+const agentNodes = [
+  [80, 60, "plan"],
+  [240, 60, "act"],
+  [262, 150, "review"],
+  [160, 190, "learn"],
+  [58, 150, "recall"],
+] as const;
 
-function AiArt() {
+function AgentsArt() {
   return (
-    <svg viewBox="0 0 280 180" className="relative h-full w-full" aria-hidden="true">
-      {aiNodes.map((node) => (
-        <line
-          key={node.label}
-          className="ai-link"
-          x1="140"
-          y1="90"
-          x2={node.x}
-          y2={node.y}
-          stroke="var(--blue)"
-          strokeWidth="1"
-        />
-      ))}
-      <polygon
-        points="140,68 162,90 140,112 118,90"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-      {aiNodes.map((node) => (
-        <g key={node.label}>
-          <circle cx={node.x} cy={node.y} r="3" fill="var(--blue)" />
-          <text
-            x={node.x}
-            y={node.y - 8}
-            textAnchor="middle"
-            fill="currentColor"
-            fontSize="9"
-            fontFamily="var(--font-mono)"
-          >
-            {node.label}
+    <>
+      {agentNodes.map(([x, y, label]) => (
+        <g key={label}>
+          <path d={`M160 110L${x} ${y}`} className="ln dash flow" />
+          <rect x={x - 7} y={y - 7} width="14" height="14" className="node" />
+          <text x={x} y={y - 14} className="lbl mid">
+            {label}
           </text>
         </g>
       ))}
-    </svg>
+      <path d="M80 60Q160 20 240 60M262 150Q220 200 160 190M58 150Q40 100 80 60" className="ln" />
+      <path d="M160 88L182 110L160 132L138 110Z" className="fillb" />
+      <circle cx="160" cy="110" r="34" className="ln blue dash spin-slow" />
+      <text x="18" y="24" className="lbl">
+        loop · human in review
+      </text>
+    </>
   );
 }

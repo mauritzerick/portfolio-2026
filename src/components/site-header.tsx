@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { usePathname } from "next/navigation";
 import {
   useCallback,
@@ -96,14 +97,11 @@ export function SiteHeader() {
       className="site-header sticky top-0 z-40"
       data-scrolled={scrolled || menuOpen ? "true" : "false"}
     >
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-1 px-4 sm:px-6">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center font-display text-lg tracking-tight"
-        >
-          mauritz<span className="text-blue">.</span>
+      <div className="site-wrap nav-in">
+        <Link href="/" className="wordmark" aria-label="mauritz. home">
+          mauritz<span>.</span>
         </Link>
-        <nav aria-label="Primary" className="ml-6 hidden min-[860px]:block">
+        <nav aria-label="Primary" className="nav-links">
           <ul className="flex items-center">
             {siteRoutes.map((route) => {
               const current = isCurrentRoute(pathname, route.href);
@@ -112,7 +110,7 @@ export function SiteHeader() {
                   <Link
                     href={route.href}
                     aria-current={current ? "page" : undefined}
-                    className="nav-link meta"
+                    className="nav-link"
                   >
                     {route.label}
                   </Link>
@@ -121,14 +119,16 @@ export function SiteHeader() {
             })}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center">
+        <div className="nav-tools">
           <button
             type="button"
-            className="inline-flex h-11 items-center px-2 font-mono text-[11px] tracking-wide"
-            aria-label={isMac ? "Search ⌘K" : "Search Ctrl K"}
+            className="search-btn"
+            aria-keyshortcuts="Meta+K Control+K"
             onClick={() => setPaletteOpen(true)}
           >
-            <span>{isMac ? "⌘K" : "Ctrl K"}</span>
+            <Icon name="search" size={15} />
+            <span className="search-label">Search</span>
+            <kbd>{isMac ? "⌘" : "Ctrl"} K</kbd>
           </button>
           <ThemeToggle />
           <button

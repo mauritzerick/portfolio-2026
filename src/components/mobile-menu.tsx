@@ -66,7 +66,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="mobile-menu fixed inset-x-0 top-14 bottom-0 z-30 flex flex-col min-[860px]:hidden"
+      className="mobile-menu fixed inset-x-0 top-[68px] bottom-0 z-30 flex flex-col min-[860px]:hidden"
     >
       <p id={titleId} className="sr-only">
         Menu

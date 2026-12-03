@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
+import { Icon } from "@/components/icon";
 import { MelbourneClock } from "@/components/melbourne-clock";
-import { links } from "@/content/links";
 import { siteRoutes } from "@/components/site-routes";
+import { links } from "@/content/links";
 
 const year = new Intl.DateTimeFormat("en-AU", {
   timeZone: "Australia/Melbourne",
@@ -10,26 +11,31 @@ const year = new Intl.DateTimeFormat("en-AU", {
 }).format(new Date());
 
 const socials = [
-  { name: "GitHub", href: links.github.trim() },
-  { name: "LinkedIn", href: links.linkedin.trim() },
+  { name: "GitHub", icon: "github", href: links.github.trim() },
+  { name: "LinkedIn", icon: "linkedin", href: links.linkedin.trim() },
 ] as const;
 
-function SocialItem({ name, href }: { name: string; href: string }) {
+function SocialItem({
+  name,
+  icon,
+  href,
+}: {
+  name: string;
+  icon: "github" | "linkedin";
+  href: string;
+}) {
   if (!href) {
     return (
-      <span className="inline-flex min-h-11 items-center gap-2">
-        <span>{name}</span>
-        <span className="soon-chip">soon</span>
+      <span className="social social-off" aria-label={`${name} profile link coming soon`}>
+        <Icon name={icon} size={16} />
+        {name} <em>soon</em>
       </span>
     );
   }
 
   return (
-    <a
-      href={href}
-      className="inline-flex min-h-11 items-center"
-      rel="noreferrer"
-    >
+    <a className="social" href={href} target="_blank" rel="noreferrer">
+      <Icon name={icon} size={16} />
       {name}
     </a>
   );
@@ -37,45 +43,38 @@ function SocialItem({ name, href }: { name: string; href: string }) {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line">
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <p className="font-display text-[clamp(2.5rem,9vw,6.75rem)] leading-[0.92] tracking-tight text-balance">
+    <footer className="site-footer">
+      <div className="blueprint-grid footer-grid" aria-hidden="true" />
+      <div className="site-wrap">
+        <p className="closing">
           Always building.
           <br />
-          <span className="text-blue">Always becoming.</span>
+          <span>Always becoming.</span>
         </p>
-        <div className="mt-12 flex flex-col items-start gap-6 border-t border-line pt-6 min-[860px]:flex-row min-[860px]:flex-wrap min-[860px]:items-center min-[860px]:gap-x-8">
-          <BrandMark />
-          <p className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Mauritz Erick</span>
-            <span aria-hidden="true">·</span>
-            <span>Melbourne, Australia</span>
-            <span aria-hidden="true">·</span>
-            <MelbourneClock />
-          </p>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap items-center">
-              {siteRoutes.map((route) => (
-                <li key={route.href}>
-                  <Link
-                    href={route.href}
-                    className="inline-flex min-h-11 items-center px-2"
-                  >
-                    {route.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ul className="flex flex-wrap items-center gap-x-4">
-            {socials.map((social) => (
-              <li key={social.name}>
-                <SocialItem name={social.name} href={social.href} />
-              </li>
+        <div className="foot-row">
+          <div className="foot-id">
+            <BrandMark />
+            <div>
+              <strong>Mauritz Erick</strong>
+              <span>
+                Melbourne, Australia · <MelbourneClock />
+              </span>
+            </div>
+          </div>
+          <nav aria-label="Footer" className="foot-nav">
+            {siteRoutes.map((route) => (
+              <Link key={route.href} href={route.href}>
+                {route.label}
+              </Link>
             ))}
-          </ul>
-          <p className="meta min-[860px]:ml-auto">© {year} Mauritz Erick.</p>
+          </nav>
+          <div className="foot-social">
+            {socials.map((social) => (
+              <SocialItem key={social.name} name={social.name} icon={social.icon} href={social.href} />
+            ))}
+          </div>
         </div>
+        <p className="fine">© {year} Mauritz Erick. Built with curiosity in Melbourne.</p>
       </div>
     </footer>
   );

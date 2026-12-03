@@ -1,123 +1,132 @@
 import Link from "next/link";
+import { Icon } from "@/components/icon";
+import { SectionHead } from "@/components/home/section-head";
 
 const cells = [
   {
+    id: "build",
     href: "/work",
     title: "I build.",
     text: "Technology, products and infrastructure that solve meaningful problems.",
     cta: "See the work",
-    pad: "px-4 pt-6 pb-8 sm:px-6 sm:pt-10 sm:pb-14",
-    art: <Slabs />,
   },
   {
+    id: "explore",
     href: "/lab",
     title: "I explore.",
     text: "Artificial intelligence, cybersecurity and emerging technologies.",
     cta: "Enter the lab",
-    pad: "px-4 pt-10 pb-8 sm:px-8 sm:pt-20 sm:pb-12",
-    art: <Rings />,
   },
   {
+    id: "think",
     href: "/about",
     title: "I think.",
     text: "Philosophy, human nature, strategy and the pursuit of clarity.",
     cta: "Read about me",
-    pad: "px-4 pt-8 pb-10 sm:px-10 sm:pt-14 sm:pb-16",
-    art: <Squares />,
   },
   {
+    id: "write",
     href: "/notes",
     title: "I write.",
     text: "Observations, lessons and ideas from an unfinished journey.",
     cta: "Browse field notes",
-    pad: "px-4 pt-12 pb-8 sm:px-7 sm:pt-24 sm:pb-10",
-    art: <Writing />,
   },
 ] as const;
 
 export function DimensionsSection() {
   return (
-    <section aria-labelledby="dimensions-title">
-      <h1
-        id="dimensions-title"
-        className="max-w-3xl font-display text-4xl leading-none tracking-tight text-balance sm:text-6xl"
-      >
-        More than a job title.
-      </h1>
-      <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
-        Four ways I spend my attention. Work is one of them; it is not the whole
-        picture.
-      </p>
-      <div className="dim-grid mt-12">
-        {cells.map((cell) => (
-          <Link key={cell.href} href={cell.href} className={`dim-cell ${cell.pad}`}>
-            <div className="mb-8 h-28 w-28">{cell.art}</div>
-            <span className="font-display text-3xl tracking-tight">{cell.title}</span>
-            <span className="mt-3 max-w-sm text-sm leading-relaxed text-muted">{cell.text}</span>
-            <span className="meta mt-4 text-blue">{cell.cta}</span>
-          </Link>
-        ))}
+    <section className="home-band" aria-labelledby="dim-title">
+      <div className="site-wrap">
+        <SectionHead
+          id="dim-title"
+          label="Dimensions of curiosity"
+          title="More than a job title."
+          intro="Four ways I spend my attention. Work is one of them; it is not the whole picture."
+        />
+        <div className="dims">
+          {cells.map((cell) => (
+            <Link key={cell.id} href={cell.href} className={`dim dim-${cell.id}`}>
+              <DimArt id={cell.id} />
+              <span className="meta">{cell.id}</span>
+              <h3 className="dim-title">{cell.title}</h3>
+              <p>{cell.text}</p>
+              <span className="dim-more">
+                {cell.cta} <Icon name="arrow" size={15} />
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function Slabs() {
+function slab(y: number) {
   return (
-    <svg viewBox="0 0 120 120" className="dim-slabs h-full w-full" aria-hidden="true">
-      <polygon className="slab slab-a" points="60,22 96,40 60,58 24,40" />
-      <polygon className="slab slab-b" points="60,42 96,60 60,78 24,60" />
-      <polygon className="slab slab-c" points="60,62 96,80 60,98 24,80" />
-    </svg>
+    <>
+      <path d={`M40 ${60 + y}L80 ${80 + y}V${92 + y}L40 ${72 + y}Z`} className="f2" />
+      <path d={`M80 ${80 + y}L120 ${60 + y}V${72 + y}L80 ${92 + y}Z`} className="f3" />
+      <path d={`M80 ${40 + y}L120 ${60 + y}L80 ${80 + y}L40 ${60 + y}Z`} className="f1" />
+    </>
   );
 }
 
-function Rings() {
+function DimArt({ id }: { id: (typeof cells)[number]["id"] }) {
+  const common = { viewBox: "0 0 160 160", className: "dimart", "aria-hidden": true as const };
+  if (id === "build") {
+    return (
+      <svg {...common}>
+        <path d="M40 40V140M120 40V140" className="guide" />
+        <g className="s3">{slab(48)}</g>
+        <g className="s2">{slab(24)}</g>
+        <g className="s1 hot">{slab(0)}</g>
+      </svg>
+    );
+  }
+  if (id === "explore") {
+    return (
+      <svg {...common}>
+        <path d="M80 10V150M10 80H150" className="guide" />
+        <circle cx="80" cy="80" r="62" className="ln dash spin-slow" />
+        <circle cx="80" cy="80" r="42" className="ln" />
+        <circle cx="80" cy="80" r="22" className="ln" />
+        <path d="M80 80L138 58" className="ln blue sweep" />
+        <g className="orbit">
+          <circle cx="122" cy="80" r="5" className="dot" />
+        </g>
+        <circle cx="80" cy="80" r="4" className="dot" />
+      </svg>
+    );
+  }
+  if (id === "think") {
+    return (
+      <svg {...common}>
+        {[100, 80, 60, 40, 20].map((size, index) => (
+          <rect
+            key={size}
+            x={80 - size / 2}
+            y={80 - size / 2}
+            width={size}
+            height={size}
+            className={`ln sq${index === 2 ? " blue" : ""}`}
+            style={{ ["--r" as string]: `${index * 9}deg`, ["--h" as string]: `${index * 22 + 45}deg` }}
+          />
+        ))}
+        <circle cx="80" cy="80" r="3" className="dot" />
+      </svg>
+    );
+  }
   return (
-    <svg viewBox="0 0 120 120" className="dim-rings h-full w-full" aria-hidden="true">
-      <circle cx="60" cy="60" r="16" />
-      <circle cx="60" cy="60" r="30" />
-      <circle cx="60" cy="60" r="46" />
-      <g className="sweep">
-        <line x1="60" y1="60" x2="60" y2="14" />
-      </g>
-      <g className="probe">
-        <circle cx="60" cy="14" r="3.5" />
-      </g>
-    </svg>
-  );
-}
-
-function Squares() {
-  return (
-    <svg viewBox="0 0 120 120" className="dim-squares h-full w-full" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((index) => (
-        <rect
-          key={index}
-          className="sq"
-          x={28 + index * 5}
-          y={28 + index * 5}
-          width={64 - index * 10}
-          height={64 - index * 10}
-          style={{ ["--sq" as string]: `${index * 8}deg` }}
-        />
+    <svg {...common}>
+      {[48, 68, 88, 108, 128].map((y) => (
+        <path key={y} d={`M24 ${y}H136`} className="guide" />
       ))}
-    </svg>
-  );
-}
-
-function Writing() {
-  return (
-    <svg viewBox="0 0 120 120" className="dim-write h-full w-full" aria-hidden="true">
-      <line x1="14" y1="34" x2="106" y2="34" />
-      <line x1="14" y1="54" x2="106" y2="54" />
-      <line x1="14" y1="74" x2="106" y2="74" />
-      <line x1="14" y1="94" x2="106" y2="94" />
       <path
-        className="ink"
-        pathLength={1}
-        d="M16 78 C 28 52, 34 96, 50 70 S 72 42, 86 66 S 102 90, 108 58"
+        d="M24 66c10-22 20 18 30 0s20-22 30 0 18 18 26 4 14-14 26-6M24 106c14-14 22 8 34-2s18-8 26 0"
+        pathLength="1"
+        className="ln blue pen"
       />
+      <path d="M126 52l10-8 4 4-8 10z" className="f1 hot" />
     </svg>
   );
 }

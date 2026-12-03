@@ -20,7 +20,9 @@ export default function NotesPage() {
         intro="Observations, lessons and ideas. These are working titles. When an essay is written, it will appear here, clearly dated."
         art={<NotesArt />}
       />
-      <NoteList notes={notes} heading="h2" />
+      <div className="mt-16">
+        <NoteList notes={notes} />
+      </div>
     </>
   );
 }

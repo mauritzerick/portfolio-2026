@@ -1,43 +1,57 @@
 "use client";
 
-import { projects } from "@/content/projects";
+import Link from "next/link";
+import { Icon } from "@/components/icon";
+import { SectionHead } from "@/components/home/section-head";
 import { ProjectCanvas } from "@/components/project-art";
 import { useShell } from "@/components/shell";
 import { StatusDot } from "@/components/status-dot";
+import { projects } from "@/content/projects";
 
 export function LabSection() {
   const { openProject } = useShell();
 
   return (
-    <section id="lab-projects" className="mt-24 scroll-mt-20" aria-labelledby="lab-title">
-      <h2
-        id="lab-title"
-        className="font-display text-4xl leading-none tracking-tight sm:text-5xl"
-      >
-        Experiments in progress.
-      </h2>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {projects.map((project) => (
-          <button
-            key={project.id}
-            type="button"
-            className="lab-panel"
-            aria-haspopup="dialog"
-            onClick={() => openProject(project.id)}
-          >
-            <div className="lab-art">
-              <ProjectCanvas project={project} />
-            </div>
-            <div className="flex flex-col gap-3 px-4 py-4 text-left">
-              <p className="meta flex items-center gap-2">
-                <StatusDot status={project.status} />
-                <span>{project.status}</span>
-              </p>
-              <span className="font-display text-2xl tracking-tight">{project.title}</span>
-              <span className="meta">{project.id}</span>
-            </div>
-          </button>
-        ))}
+    <section id="lab-projects" className="home-band home-ice" aria-labelledby="lab-title">
+      <div className="site-wrap">
+        <SectionHead
+          id="lab-title"
+          label="The lab"
+          title="Experiments in progress."
+          intro="Personal experiments, independent research and product concepts. Labelled honestly: nothing here is finished."
+          action={
+            <Link href="/lab" className="home-textlink">
+              All lab notes <Icon name="arrow" size={15} />
+            </Link>
+          }
+        />
+        <div className="home-projs">
+          {projects.map((project) => (
+            <button
+              key={project.id}
+              type="button"
+              className="lab-panel"
+              aria-haspopup="dialog"
+              onClick={() => openProject(project.id)}
+            >
+              <div className="lab-art">
+                <ProjectCanvas project={project} />
+                <span className="proj-code">{project.id}</span>
+              </div>
+              <div className="proj-body">
+                <span className="status-line">
+                  <StatusDot status={project.status} />
+                  {project.status}
+                </span>
+                <span className="proj-name">{project.title}</span>
+                <p>{project.summary}</p>
+                <span className="proj-more">
+                  Open file <Icon name="up" size={15} />
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );
