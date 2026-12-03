@@ -55,21 +55,19 @@ export function NotesArt() {
 
 export function AboutArt() {
   return (
-    <svg viewBox="0 0 360 220" className="h-44 w-full" aria-hidden="true">
-      <circle cx="180" cy="108" r="62" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <ellipse
-        cx="180"
-        cy="108"
-        rx="86"
-        ry="28"
-        fill="none"
-        stroke="var(--blue)"
-        strokeWidth="1.25"
-        transform="rotate(-24 180 108)"
-      />
-      <line x1="180" y1="28" x2="180" y2="188" stroke="currentColor" strokeWidth="1" />
-      <line x1="100" y1="108" x2="260" y2="108" stroke="currentColor" strokeWidth="1" />
-      <circle cx="180" cy="108" r="4" fill="var(--blue)" />
+    <svg viewBox="0 0 160 160" className="dimart" aria-hidden="true">
+      {[100, 80, 60, 40, 20].map((size, index) => (
+        <rect
+          key={size}
+          x={80 - size / 2}
+          y={80 - size / 2}
+          width={size}
+          height={size}
+          className={`ln sq${index === 2 ? " blue" : ""}`}
+          style={{ ["--r" as string]: `${index * 9}deg`, ["--h" as string]: `${index * 22 + 45}deg` }}
+        />
+      ))}
+      <circle cx="80" cy="80" r="3" className="dot" />
     </svg>
   );
 }

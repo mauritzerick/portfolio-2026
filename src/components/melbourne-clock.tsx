@@ -83,7 +83,7 @@ function formatMelbourne(timestamp: number, withDay: boolean) {
     day: "numeric",
     month: "short",
   }).format(date);
-  const label = withDay ? `${day} ${time} ${zone}` : `${time} ${zone}`;
+  const label = withDay ? `${day} · ${time} ${zone}` : `${time} ${zone}`;
 
   return {
     label,
