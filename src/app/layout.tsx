@@ -67,8 +67,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             />
             <div className="relative z-10 flex min-h-full flex-col">
               <SiteHeader />
-              <main id="content" className="w-full flex-1 py-16 has-[.home]:py-0">
-                <div className="site-wrap has-[.home]:contents">{children}</div>
+              <main id="content" className="w-full flex-1 py-16 has-[.home]:py-0 has-[.sheet]:py-0">
+                <div className="site-wrap has-[.home]:contents has-[.sheet]:contents">{children}</div>
               </main>
               <SiteFooter />
             </div>

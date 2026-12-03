@@ -1,21 +1,20 @@
+function slab(y: number) {
+  return (
+    <>
+      <path d={`M40 ${60 + y}L80 ${80 + y}V${92 + y}L40 ${72 + y}Z`} className="f2" />
+      <path d={`M80 ${80 + y}L120 ${60 + y}V${72 + y}L80 ${92 + y}Z`} className="f3" />
+      <path d={`M80 ${40 + y}L120 ${60 + y}L80 ${80 + y}L40 ${60 + y}Z`} className="f1" />
+    </>
+  );
+}
+
 export function WorkArt() {
   return (
-    <svg viewBox="0 0 360 220" className="h-44 w-full" aria-hidden="true">
-      <rect x="28" y="62" width="92" height="58" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <rect x="240" y="62" width="92" height="58" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <path d="M120 91 H168" fill="none" stroke="var(--blue)" strokeWidth="1.25" />
-      <path d="M192 91 H240" fill="none" stroke="var(--blue)" strokeWidth="1.25" />
-      <circle cx="180" cy="91" r="14" fill="none" stroke="var(--blue)" strokeWidth="1.25" />
-      <circle cx="180" cy="91" r="3" fill="var(--blue)" />
-      <line x1="28" y1="156" x2="332" y2="156" stroke="currentColor" strokeWidth="1" />
-      <line x1="28" y1="148" x2="28" y2="164" stroke="currentColor" strokeWidth="1" />
-      <line x1="332" y1="148" x2="332" y2="164" stroke="currentColor" strokeWidth="1" />
-      <text x="74" y="48" textAnchor="middle" fill="currentColor" fontSize="11" fontFamily="var(--font-mono)">
-        BEFORE
-      </text>
-      <text x="286" y="48" textAnchor="middle" fill="currentColor" fontSize="11" fontFamily="var(--font-mono)">
-        NOW
-      </text>
+    <svg viewBox="0 0 160 160" className="dimart" aria-hidden="true">
+      <path d="M40 40V140M120 40V140" className="guide" />
+      <g className="s3">{slab(48)}</g>
+      <g className="s2">{slab(24)}</g>
+      <g className="s1 hot">{slab(0)}</g>
     </svg>
   );
 }
