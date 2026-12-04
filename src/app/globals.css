@@ -91,18 +91,6 @@ body {
   margin-inline: auto;
 }
 
-main:has(.home, .sheet) {
-  padding-block: 0;
-}
-
-.site-wrap:has(.home, .sheet) {
-  display: contents;
-}
-
-body:has(.home, .sheet) .site-blueprint {
-  display: none;
-}
-
 ::selection {
   background: color-mix(in srgb, var(--electric) 28%, transparent);
   color: var(--foreground);
@@ -405,12 +393,10 @@ body:has(.home, .sheet) .site-blueprint {
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
 
   to {
     opacity: 1;
-    transform: none;
   }
 }
 

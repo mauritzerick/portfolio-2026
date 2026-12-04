@@ -39,7 +39,7 @@ export const metadata = pageMetadata({
 
 export default function LabPage() {
   return (
-    <>
+    <div className="site-wrap py-16">
       <PageHeader
         label="The lab"
         title="Experiments, research and concepts."
@@ -79,6 +79,6 @@ export default function LabPage() {
           ))}
         </ol>
       </section>
-    </>
+    </div>
   );
 }

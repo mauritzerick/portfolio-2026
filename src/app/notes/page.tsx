@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 
 export default function NotesPage() {
   return (
-    <>
+    <div className="site-wrap py-16">
       <PageHeader
         label="Notes"
         title="Field notes from an unfinished journey."
@@ -23,6 +23,6 @@ export default function NotesPage() {
       <div className="mt-16">
         <NoteList notes={notes} />
       </div>
-    </>
+    </div>
   );
 }

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { CommandPalette } from "@/components/command-palette";
 import { ProjectDialog } from "@/components/project-dialog";
 import { ShellProvider } from "@/components/shell";
+import { SiteBlueprint } from "@/components/site-blueprint";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -61,14 +62,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             >
               Skip to content
             </a>
-            <div
-              aria-hidden="true"
-              className="blueprint-grid site-blueprint pointer-events-none fixed inset-0 z-0"
-            />
+            <SiteBlueprint />
             <div className="relative z-10 flex min-h-full flex-col">
               <SiteHeader />
-              <main id="content" className="w-full flex-1 py-16 has-[.home]:py-0 has-[.sheet]:py-0">
-                <div className="site-wrap has-[.home]:contents has-[.sheet]:contents">{children}</div>
+              <main id="content" className="w-full flex-1">
+                {children}
               </main>
               <SiteFooter />
             </div>
